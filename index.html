@@ -92,6 +92,11 @@
             <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="navContact">Contact</a></li>
           </ul>
           <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Portrait Hotel Advertise Video Button -->
+            <button id="openPortraitAdBtn" type="button" class="nav-video-ad-btn" data-bs-toggle="modal" data-bs-target="#portraitVideoAdModal" aria-label="Watch Hotel Video Advertise">
+              <i class="bi bi-play-circle-fill"></i>
+              <span data-i18n="navWatchAd">Watch Ad</span>
+            </button>
             <button id="themeToggleBtn" type="button" class="ctrl-pill" aria-label="Switch Dark or Light Theme">
               <i class="bi bi-sun-fill"></i><span class="d-none d-sm-inline">Light</span>
             </button>
@@ -980,6 +985,41 @@
         </div>
         <div class="modal-body p-0">
           <div id="videoReceptionFrameWrap" class="reception-iframe-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== PORTRAIT HOTEL ADVERTISE VIDEO PLAYER MODAL (v8.2) ==================== -->
+  <div class="modal fade" id="portraitVideoAdModal" tabindex="-1" aria-labelledby="portraitVideoAdLabel" aria-hidden="true">
+    <div class="modal-dialog portrait-modal-dialog modal-dialog-centered">
+      <div class="modal-content portrait-modal-content">
+        <div class="modal-header border-bottom border-secondary border-opacity-25 py-2 px-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-film text-accent-gold"></i>
+            <h6 class="modal-title font-serif fw-bold mb-0" id="portraitVideoAdLabel" data-i18n="adModalTitle">Hotel Promo Video</h6>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="portrait-video-wrap">
+            <video
+              id="portraitAdVideoPlayer"
+              playsinline
+              controls
+              preload="metadata"
+              poster="assets/img/hero-aerial.jpg">
+              <source src="assets/video.mp4" type="video/mp4" />
+            </video>
+            <div id="portraitVideoFallback" class="portrait-video-fallback d-none">
+              <i class="bi bi-camera-reels fs-1 text-accent-gold mb-2"></i>
+              <h6 class="fw-bold mb-2" data-i18n="adMissingTitle">Video File Not Found</h6>
+              <p class="small text-white-50 mb-0" data-i18n="adMissingBody">
+                Please upload your portrait video file to /assets/video.mp4 and reload the page.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
