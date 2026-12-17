@@ -36,9 +36,25 @@
         <button id="weatherUnitToggle" type="button" class="btn btn-sm py-0 px-2 border border-secondary border-opacity-50 text-theme-primary" style="font-size: 0.7rem;">°C</button>
       </div>
       <div class="d-flex align-items-center gap-2 pt-2 border-top border-secondary border-opacity-25">
-        <div class="wind-compass-mini" title="Air Direction">
-          <span id="weatherWindArrow" class="wind-arrow-rotator text-accent-gold">
-            <i class="bi bi-navigation-fill" style="font-size: 0.92rem;"></i>
+        <div id="weatherWindCompass" class="wind-compass-mini" title="Air Direction (0°–360°)">
+          <!-- Static 0°–360° compass ring ticks (N / E / S / W) -->
+          <svg class="wind-compass-dial" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+            <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+            <line x1="22" y1="2.5" x2="22" y2="6" stroke="#c81e2b" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="41.5" y1="22" x2="38.5" y2="22" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="22" y1="41.5" x2="22" y2="38.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="2.5" y1="22" x2="5.5" y2="22" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <!-- Rotating 0°–360° directional arrow (0° = North / Up, clockwise to 360°) -->
+          <span id="weatherWindArrow" class="wind-arrow-rotator" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <!-- Tail shaft -->
+              <line x1="22" y1="33" x2="22" y2="14" stroke="#cfa973" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Crisp arrowhead pointing toward wind direction -->
+              <polygon points="22,7 16,18 22,15 28,18" fill="#cfa973"/>
+              <!-- Center pivot dot -->
+              <circle cx="22" cy="22" r="2.4" fill="#ffffff" stroke="#cfa973" stroke-width="1.2"/>
+            </svg>
           </span>
         </div>
         <div class="lh-sm">
