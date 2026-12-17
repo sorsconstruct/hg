@@ -281,22 +281,44 @@ body {
 }
 
 .wind-compass-mini {
-  width: 34px;
-  height: 34px;
+  position: relative;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--input-bg);
   border: 1px solid var(--border-strong);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+.wind-compass-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .wind-arrow-rotator {
-  display: inline-flex;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
+  transform-origin: 50% 50%;
+  will-change: transform;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wind-arrow-rotator svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 @media (max-width: 767.98px) {
