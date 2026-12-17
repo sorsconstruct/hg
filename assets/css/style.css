@@ -1552,3 +1552,89 @@ body {
   margin-top: 0.5rem;
   opacity: 0.85;
 }
+
+
+/* ==========================================================================
+   PORTRAIT HOTEL ADVERTISE VIDEO PLAYER MODAL (v8.2 — /assets/video.mp4)
+   ========================================================================== */
+.nav-video-ad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: rgba(207, 169, 115, 0.16);
+  border: 1px solid rgba(207, 169, 115, 0.55);
+  color: #f4e2c2;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.nav-video-ad-btn:hover {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #0b0e13;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(207, 169, 115, 0.3);
+}
+.navbar-grace.scrolled .nav-video-ad-btn {
+  background: var(--accent-gold-soft);
+  border-color: rgba(207, 169, 115, 0.65);
+  color: var(--text-primary);
+}
+.navbar-grace.scrolled .nav-video-ad-btn:hover {
+  background: var(--accent-gold);
+  color: #0b0e13;
+}
+
+.portrait-modal-dialog {
+  max-width: 420px;
+}
+
+.portrait-modal-content {
+  background: #070a0f;
+  color: #f4f2ed;
+  border: 1px solid rgba(207, 169, 115, 0.4);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+}
+
+.portrait-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 78vh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.portrait-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-video-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at center, rgba(24, 62, 89, 0.35), #070a0f 80%);
+  color: #e2e8f0;
+  z-index: 2;
+}
+.portrait-video-fallback.d-none {
+  display: none !important;
+}
