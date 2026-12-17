@@ -226,9 +226,10 @@ const HotelGraceWeather = (() => {
     if (!cachedCurrent) return;
     const lang = window.HOTEL_LANG || "en";
     const info = getWeatherCategory(cachedCurrent.weather_code, cachedCurrent.is_day);
-    const deg = Math.round(cachedCurrent.wind_direction_10m);
+    const rawDeg = Number(cachedCurrent.wind_direction_10m);
+    const deg = Number.isFinite(rawDeg) ? ((Math.round(rawDeg) % 360) + 360) % 360 : 0;
     const cardinals = CARDINALS[lang] || CARDINALS.en;
-    const cardinal = cardinals[Math.round((deg % 360) / 22.5) % 16];
+    const cardinal = cardinals[Math.round(deg / 22.5) % 16];
     const kmh = Number(cachedCurrent.wind_speed_10m).toFixed(1);
     const ms = (Number(cachedCurrent.wind_speed_10m) / 3.6).toFixed(1);
 
@@ -238,6 +239,7 @@ const HotelGraceWeather = (() => {
     const windSpeedEl = document.getElementById("weatherWindSpeed");
     const windDirEl = document.getElementById("weatherWindDir");
     const windArrowEl = document.getElementById("weatherWindArrow");
+    const compassEl = document.getElementById("weatherWindCompass");
 
     if (picContainer) picContainer.innerHTML = buildScenicPictureSVG(info.type);
     if (tempEl) tempEl.textContent = formatTemp(cachedCurrent.temperature_2m);
@@ -245,6 +247,7 @@ const HotelGraceWeather = (() => {
     if (windSpeedEl) windSpeedEl.textContent = `${kmh} km/h (${ms} m/s)`;
     if (windDirEl) windDirEl.textContent = `${cardinal} • ${deg}°`;
     if (windArrowEl) windArrowEl.style.transform = `rotate(${deg}deg)`;
+    if (compassEl) compassEl.title = `${cardinal} (${deg}°)`;
   }
 
   async function fetchWeather() {
