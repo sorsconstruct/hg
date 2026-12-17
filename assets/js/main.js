@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initWorkingHoursStatus();
+  initPortraitVideoAdModal();
 });
 
 /* 1. DARK / LIGHT THEME SWITCHER */
@@ -777,4 +778,52 @@ function initWorkingHoursStatus() {
   updateStatuses();
   setInterval(updateStatuses, 60000);
   window.addEventListener("hotelLanguageChanged", updateStatuses);
+}
+
+
+/* 12. PORTRAIT HOTEL ADVERTISE VIDEO MODAL (/assets/video.mp4 — Plays with Sound) */
+function initPortraitVideoAdModal() {
+  const modalEl = document.getElementById("portraitVideoAdModal");
+  const videoEl = document.getElementById("portraitAdVideoPlayer");
+  const fallbackEl = document.getElementById("portraitVideoFallback");
+  if (!modalEl || !videoEl) return;
+
+  // Handle missing /assets/video.mp4 gracefully with a helpful overlay
+  videoEl.addEventListener("error", () => {
+    if (fallbackEl) fallbackEl.classList.remove("d-none");
+  }, true);
+
+  const sourceEl = videoEl.querySelector("source");
+  if (sourceEl) {
+    sourceEl.addEventListener("error", () => {
+      if (fallbackEl) fallbackEl.classList.remove("d-none");
+    });
+  }
+
+  videoEl.addEventListener("loadeddata", () => {
+    if (fallbackEl) fallbackEl.classList.add("d-none");
+  });
+
+  // Play WITH SOUND immediately on modal open (triggered directly by user click)
+  modalEl.addEventListener("shown.bs.modal", () => {
+    videoEl.muted = false;
+    videoEl.volume = 1.0;
+    videoEl.currentTime = 0;
+
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Fallback if a browser blocks unmuted autoplay: show controls clearly
+        if (fallbackEl && videoEl.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          fallbackEl.classList.remove("d-none");
+        }
+      });
+    }
+  });
+
+  // Pause and rewind cleanly when modal closes so audio stops immediately
+  modalEl.addEventListener("hide.bs.modal", () => {
+    videoEl.pause();
+    videoEl.currentTime = 0;
+  });
 }

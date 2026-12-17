@@ -13,6 +13,10 @@ const HOTEL_I18N = {
     navLocation: "Location",
     navContact: "Contact",
     navReserve: "Reserve",
+    navWatchAd: "Watch Ad",
+    adModalTitle: "Hotel Promo Video",
+    adMissingTitle: "Video File Not Found",
+    adMissingBody: "Please upload your portrait video file to /assets/video.mp4 and reload the page.",
     heroEyebrow: "Black Sea Coast • Byala, Bulgaria",
     heroTitle: "Modern Architecture Meets Coastal Serenity.",
     heroSubtitle:
@@ -202,6 +206,10 @@ const HOTEL_I18N = {
     navLocation: "Локация",
     navContact: "Контакти",
     navReserve: "Резервация",
+    navWatchAd: "Видео реклама",
+    adModalTitle: "Рекламно видео на хотела",
+    adMissingTitle: "Видео файлът не е открит",
+    adMissingBody: "Моля, качете вашия портретен видео файл в /assets/video.mp4 и презаредете страницата.",
     heroEyebrow: "Черноморски бряг • Бяла, България",
     heroTitle: "Модерна архитектура и морско спокойствие.",
     heroSubtitle:
