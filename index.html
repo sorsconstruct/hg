@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Grace Sea Beach Healthy Hotel &amp; Spa — Михаил Дойчев 21, 9101 Бяла. Съвременен Г-образен морски хотел и СПА с интерактивен план на стаите, подземен паркинг, прогноза за времето и онлайн видео рецепция." />
+  <title>Grace Sea Beach Healthy Hotel &amp; Spa | Михаил Дойчев 21, 9101 Бяла</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/hotel-grace-mark.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- ==================== STICKY TOP-CORNER PICTORIAL WEATHER WIDGET ==================== -->
+  <aside id="floatingWeatherDock" class="floating-weather-dock" aria-label="Live Byala Weather">
+    <div id="weatherPictureFrame" class="weather-picture-frame">
+      <button id="weatherCollapseBtn" type="button" class="weather-collapse-btn" title="Minimize / Expand Weather" aria-label="Toggle weather details">
+        <i class="bi bi-chevron-up"></i>
+      </button>
+      <div id="weatherPictureSvg"></div>
+      <div id="weatherTempDisplay" class="weather-pic-temp-badge">--°C</div>
+    </div>
+    <div class="weather-details-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="lh-sm">
+          <div id="weatherCondDisplay" class="fw-semibold small text-theme-primary">Loading...</div>
+          <small class="text-theme-muted" style="font-size: 0.7rem;" data-i18n="weatherLocLabel">Byala • Live</small>
+        </div>
+        <button id="weatherUnitToggle" type="button" class="btn btn-sm py-0 px-2 border border-secondary border-opacity-50 text-theme-primary" style="font-size: 0.7rem;">°C</button>
+      </div>
+      <div class="d-flex align-items-center gap-2 pt-2 border-top border-secondary border-opacity-25">
+        <div class="wind-compass-mini" title="Air Direction">
+          <span id="weatherWindArrow" class="wind-arrow-rotator text-accent-gold">
+            <i class="bi bi-navigation-fill" style="font-size: 0.92rem;"></i>
+          </span>
+        </div>
+        <div class="lh-sm">
+          <div id="weatherWindSpeed" class="small fw-semibold text-theme-primary">-- km/h</div>
+          <small id="weatherWindDir" class="text-theme-muted" style="font-size: 0.7rem;">-- • ---°</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-grace">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+          <img src="assets/img/hotel-grace-mark.svg" alt="Grace Sea Beach Healthy Hotel &amp; Spa Emblem" class="nav-mark-img" />
+          <div class="lh-1">
+            <span class="d-block font-serif fw-bold fs-4 brand-title" style="letter-spacing: 0.1em;">GRACE</span>
+            <small class="text-uppercase brand-sub" style="font-size: 0.56rem; letter-spacing: 0.14em;" data-i18n="brandSub">Sea Beach Healthy Hotel &amp; Spa</small>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#graceNav" aria-controls="graceNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="graceNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#architecture" data-i18n="navArchitecture">Architecture</a></li>
+            <li class="nav-item"><a class="nav-link" href="#video-tour" data-i18n="navVideo">Film Tour</a></li>
+            <li class="nav-item"><a class="nav-link" href="#suites" data-i18n="navSuites">Suites</a></li>
+            <li class="nav-item"><a class="nav-link" href="#hours" data-i18n="navHours">Working Hours</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews" data-i18n="navReviews">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="#location" data-i18n="navLocation">Location</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="navContact">Contact</a></li>
+          </ul>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button id="themeToggleBtn" type="button" class="ctrl-pill" aria-label="Switch Dark or Light Theme">
+              <i class="bi bi-sun-fill"></i><span class="d-none d-sm-inline">Light</span>
+            </button>
+            <button id="langToggleBtn" type="button" class="ctrl-pill" aria-label="Switch Language English or Bulgarian">
+              <i class="bi bi-globe2"></i><span>BG</span>
+            </button>
+            <a href="https://x.com/sorsget" target="_blank" rel="noopener noreferrer" class="ctrl-pill" aria-label="Grace Sea Beach Healthy Hotel &amp; Spa on X.com">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#reservations" class="btn btn-luxury-gold py-2 px-3" data-i18n="navReserve">Reserve</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== EPIC CINEMATIC AERIAL HERO SECTION ==================== -->
+    <section id="hero" class="hero-cinematic">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-bg-slide active" style="background-image: url('assets/img/hero-aerial.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/img/hotel-courtyard-pool.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/img/hotel-rooftop-terrace.jpg');"></div>
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <canvas id="aerialBirdCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-foreground my-auto py-4">
+        <div class="row">
+          <div class="col-lg-8 col-xl-7">
+            <span class="hero-eyebrow mb-3" data-i18n="heroEyebrow">Black Sea Coast • Byala, Bulgaria</span>
+            <h1 class="hero-title mb-3" data-i18n="heroTitle">Modern Architecture Meets Coastal Serenity.</h1>
+            <p class="hero-subtitle mb-4" data-i18n="heroSubtitle">
+              A contemporary three-story L-shaped coastal retreat in Byala — featuring our panoramic rooftop restaurant, solar wing, double-height reception &amp; cinema room, grand open-space lounge, courtyard pool, and underground parking.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a href="#reservations" class="btn btn-luxury-gold" data-i18n="heroBtnReserve">Reserve a Suite</a>
+              <a href="#video-tour" class="btn btn-luxury-glass">
+                <i class="bi bi-play-fill me-1"></i><span data-i18n="heroBtnVideo">Watch Architecture Film</span>
+              </a>
+              <button type="button" class="btn btn-luxury-glass" data-bs-toggle="modal" data-bs-target="#videoReceptionModal">
+                <span class="live-pulse-dot me-2"></span><span data-i18n="heroBtnVideoCall">Live Video Reception</span>
+              </button>
+              <button id="replayAerialBtn" type="button" class="btn btn-link text-white-50 text-decoration-none small px-2">
+                <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="heroReplayFlight">Replay Aerial View</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Glass Quick-Booking Dock with Interactive Plan Trigger -->
+      <div class="container hero-foreground mt-4">
+        <form id="heroQuickBookForm" class="hero-booking-dock">
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-md-2">
+              <label for="dockCheckIn" class="hero-dock-label" data-i18n="dockCheckIn">Check-In</label>
+              <input type="date" id="dockCheckIn" class="form-control hero-dock-input" required />
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="dockCheckOut" class="hero-dock-label" data-i18n="dockCheckOut">Check-Out</label>
+              <input type="date" id="dockCheckOut" class="form-control hero-dock-input" required />
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="dockGuests" class="hero-dock-label" data-i18n="dockGuests">Guests</label>
+              <select id="dockGuests" class="form-select hero-dock-input">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <span class="hero-dock-label" data-i18n="dockSuite">Rooms &amp; Parking</span>
+              <button type="button" id="dockRoomPickerBtn" class="hero-dock-picker">
+                <span id="dockSelectedDisplay" class="text-truncate">1 Room (€225/nt)</span>
+                <i class="bi bi-grid-3x3-gap-fill text-accent-gold flex-shrink-0"></i>
+              </button>
+            </div>
+            <div class="col-12 col-md-3">
+              <button type="submit" class="btn btn-luxury-gold w-100 py-2" data-i18n="dockAction">Reserve Selection</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== CINEMATIC MULTI-ANGLE REAL L-SHAPED HOTEL GALLERY ==================== -->
+    <section id="architecture" class="section-padded section-surface">
+      <div class="container">
+        <div class="row align-items-end mb-5 reveal-on-scroll">
+          <div class="col-lg-7">
+            <span class="eyebrow mb-2" data-i18n="archEyebrow">Real Architectural Angles</span>
+            <h2 class="display-5 section-heading mb-0" data-i18n="archTitle">One Iconic L-Shaped Building, Every Perspective</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="text-theme-secondary mb-0" data-i18n="archDesc">
+              Explore Grace Sea Beach Healthy Hotel &amp; Spa from every 3D elevation — our long three-story balcony wing with 5 inner-facing rooms per floor, shorter entrance wing, rooftop restaurant, and underground guest garage.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="0">
+            <article class="modern-card h-100">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-courtyard-pool.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa inner L-courtyard and long three-story balcony wing" loading="lazy" />
+                <span class="photo-chip" data-i18n="archTag1">Inner Courtyard • Eye-Level</span>
+              </div>
+              <div class="p-4">
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-2" data-i18n="archTitle1">L-Shaped Courtyard &amp; Long Balcony Wing</h5>
+                <p class="small text-theme-secondary mb-0" data-i18n="archBody1">
+                  Five inner-facing suites on every floor along the long L-wing with dark glass railings, wooden louvered privacy shutters, and outer access corridors overlooking the courtyard pool.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="80">
+            <article class="modern-card h-100">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-front-corner.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa twilight front corner facade and shuttered short wing" loading="lazy" />
+                <span class="photo-chip" data-i18n="archTag2">Front Elevation • Twilight</span>
+              </div>
+              <div class="p-4">
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-2" data-i18n="archTitle2">Corner Facade &amp; Shuttered Short Wing</h5>
+                <p class="small text-theme-secondary mb-0" data-i18n="archBody2">
+                  Crisp three-story white corner facade paired with the two-story grey wooden-shuttered volume housing our grand open-space dining hall on Floor 1 and 4 suites per level above.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="160">
+            <article class="modern-card h-100">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-side-stairwell.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa side elevation with three-story glass stairwell atrium" loading="lazy" />
+                <span class="photo-chip" data-i18n="archTag3">Side Elevation • Glass Atrium</span>
+              </div>
+              <div class="p-4">
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-2" data-i18n="archTitle3">Double-Height Reception &amp; Glass Stairwell</h5>
+                <p class="small text-theme-secondary mb-0" data-i18n="archBody3">
+                  Open double-height reception with no dividing slab between Floors 1 and 2 in the L-corner, paired with our intimate private film room and three-story glazed stairwell.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="0">
+            <article class="modern-card h-100">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-rooftop-terrace.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa elevated rooftop restaurant and solar panel wing overlooking Black Sea" loading="lazy" />
+                <span class="photo-chip" data-i18n="archTag4">Elevated 3D Drone View</span>
+              </div>
+              <div class="p-4">
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-2" data-i18n="archTitle4">Rooftop Restaurant &amp; Solar Wing</h5>
+                <p class="small text-theme-secondary mb-0" data-i18n="archBody4">
+                  Horizontal flat roof featuring our panoramic restaurant along the long wing and eco solar collectors across the shorter roof wing.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="80">
+            <article class="modern-card h-100">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-mezzanine-bar.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa interior mezzanine marble bar and open-space lounge" loading="lazy" />
+                <span class="photo-chip" data-i18n="archTag5">Interior Mezzanine View</span>
+              </div>
+              <div class="p-4">
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-2" data-i18n="archTitle5">Grand Open Space &amp; Mezzanine Lounge</h5>
+                <p class="small text-theme-secondary mb-0" data-i18n="archBody5">
+                  Expansive ground-floor open-space kitchen, dining table, living lounge, and staircase leading up to Floor 2, complemented by our marble mezzanine bar.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="160">
+            <article class="modern-card h-100">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hero-aerial.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa high-altitude bird-eye cliffside view over Byala Black Sea" loading="lazy" />
+                <span class="photo-chip" data-i18n="archTag6">Aerial Approach • Bird's-Eye</span>
+              </div>
+              <div class="p-4">
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-2" data-i18n="archTitle6">Cliffside L-Shape &amp; Underground Garage</h5>
+                <p class="small text-theme-secondary mb-0" data-i18n="archBody6">
+                  Full asymmetric L-footprint overlooking Byala's Black Sea cliffs with a full-building underground parking garage available for guests directly beneath.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== YOUTUBE ARCHITECTURE FILM TOUR ==================== -->
+    <section id="video-tour" class="section-padded section-surface-alt">
+      <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+          <span class="eyebrow justify-content-center mb-2" data-i18n="videoEyebrow">Architectural Inspiration</span>
+          <h2 class="display-5 section-heading" data-i18n="videoTitle">Explore Grace Sea Beach Healthy Hotel &amp; Spa on Film</h2>
+          <p class="text-theme-secondary mx-auto" style="max-width: 640px;" data-i18n="videoDesc">
+            Watch our architectural walkthrough video. Choose any chapter to jump directly to that space.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch reveal-on-scroll">
+          <div class="col-lg-8">
+            <div class="video-shell h-100" id="youtubeCinemaContainer">
+              <div class="video-facade" id="youtubeFacade" role="button" tabindex="0" aria-label="Play Grace Sea Beach Healthy Hotel &amp; Spa Architectural Video">
+                <img src="assets/img/hotel-courtyard-pool.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa architectural video preview" loading="lazy" />
+                <div class="video-play-orb">
+                  <i class="bi bi-play-fill ms-1"></i>
+                </div>
+                <div class="position-absolute bottom-0 start-0 end-0 p-3 d-flex justify-content-between align-items-center text-white" style="background: linear-gradient(transparent, rgba(7,10,15,0.85));">
+                  <span class="small fw-medium" data-i18n="videoClickPlay">Play Architecture Tour</span>
+                  <span class="badge bg-dark bg-opacity-75 border border-light border-opacity-25">HD 1080p</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="modern-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-3" data-i18n="videoChaptersTitle">Architectural Chapters</h5>
+                <div class="d-grid gap-2">
+                  <button type="button" class="chapter-btn active" data-start="20"><span class="chapter-time">00:20</span><span data-i18n="ch1">Exterior Architecture &amp; Pool Deck</span></button>
+                  <button type="button" class="chapter-btn" data-start="50"><span class="chapter-time">00:50</span><span data-i18n="ch2">Monumental Entrance Portal</span></button>
+                  <button type="button" class="chapter-btn" data-start="115"><span class="chapter-time">01:55</span><span data-i18n="ch3">Poolside Lounge &amp; Glass Water Edge</span></button>
+                  <button type="button" class="chapter-btn" data-start="283"><span class="chapter-time">04:43</span><span data-i18n="ch4">Custom Bar &amp; Architectural Lighting</span></button>
+                  <button type="button" class="chapter-btn" data-start="435"><span class="chapter-time">07:15</span><span data-i18n="ch5">Floating Staircase &amp; Atrium</span></button>
+                  <button type="button" class="chapter-btn" data-start="657"><span class="chapter-time">10:57</span><span data-i18n="ch6">Master Suite &amp; Panoramic Views</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUITES & FLOOR PLAN SHOWCASE ==================== -->
+    <section id="suites" class="section-padded section-surface">
+      <div class="container">
+        <div class="text-center mb-4 reveal-on-scroll">
+          <span class="eyebrow justify-content-center mb-2" data-i18n="suitesEyebrow">Interactive Floor Selection</span>
+          <h2 class="display-5 section-heading" data-i18n="suitesTitle">Suites, Floor Plan &amp; Parking</h2>
+          <p class="text-theme-secondary mx-auto mb-4" style="max-width: 660px;" data-i18n="suitesDesc">
+            Browse suites by floor or open our interactive L-shaped architectural plan to select multiple rooms and underground parking spaces.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button type="button" class="btn btn-luxury-outline active" data-suite-filter="all" data-i18n="filterAll">All Suites</button>
+            <button type="button" class="btn btn-luxury-outline" data-suite-filter="sea" data-i18n="filterSea">Floor 3 Panorama</button>
+            <button type="button" class="btn btn-luxury-outline" data-suite-filter="pool" data-i18n="filterPool">Long Wing (Inner)</button>
+            <button type="button" class="btn btn-luxury-outline" data-suite-filter="garden" data-i18n="filterGarden">Short Wing</button>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-suite-category="sea">
+            <article class="modern-card h-100 d-flex flex-column">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-rooftop-terrace.jpg" alt="Floor 3 Panoramic Penthouse 305" loading="lazy" />
+                <span class="suite-price-pill">€265 – €320</span>
+              </div>
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="font-serif fw-bold fs-4 text-theme-primary" data-i18n="suite1Title">Floor 3 • Panoramic Penthouse (305)</h5>
+                  <p class="small text-theme-secondary" data-i18n="suite1Desc">Top-floor corner suite along the long inner wing with sweeping Black Sea views, steps from the rooftop restaurant.</p>
+                </div>
+                <button type="button" class="btn btn-luxury-gold w-100 mt-3" data-open-floor="3" data-preselect-room="305" data-i18n="btnSelectSuite">Choose on Floor Plan</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-suite-category="pool">
+            <article class="modern-card h-100 d-flex flex-column">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-courtyard-pool.jpg" alt="Floor 2 Long Wing Pool Suites" loading="lazy" />
+                <span class="suite-price-pill">€225 – €255</span>
+              </div>
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="font-serif fw-bold fs-4 text-theme-primary" data-i18n="suite2Title">Floor 2 • Long Wing Pool Suite (201–205)</h5>
+                  <p class="small text-theme-secondary" data-i18n="suite2Desc">Five inner-facing suites along the long wing with wooden privacy louvers, sunlit balconies, and quiet outer corridor.</p>
+                </div>
+                <button type="button" class="btn btn-luxury-gold w-100 mt-3" data-open-floor="2" data-i18n="btnSelectSuite">Choose on Floor Plan</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-suite-category="garden">
+            <article class="modern-card h-100 d-flex flex-column">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-front-corner.jpg" alt="Floor 2 and 3 Short Wing Dual-Line Suites" loading="lazy" />
+                <span class="suite-price-pill">€205 – €295</span>
+              </div>
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="font-serif fw-bold fs-4 text-theme-primary" data-i18n="suite3Title">Floor 2–3 • Short Wing Dual-Line Suites</h5>
+                  <p class="small text-theme-secondary" data-i18n="suite3Desc">Two outer-line and two inner-line rooms separated by a central corridor on Floors 2 and 3.</p>
+                </div>
+                <button type="button" class="btn btn-luxury-gold w-100 mt-3" data-open-floor="2" data-i18n="btnSelectSuite">Choose on Floor Plan</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 reveal-on-scroll" data-suite-category="pool">
+            <article class="modern-card h-100 d-flex flex-column">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-mezzanine-bar.jpg" alt="Floor 1 Ground Pool-Access Suites" loading="lazy" />
+                <span class="suite-price-pill">€190 – €215</span>
+              </div>
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="font-serif fw-bold fs-4 text-theme-primary" data-i18n="suite4Title">Floor 1 • Ground Pool-Access Suites (101–105)</h5>
+                  <p class="small text-theme-secondary" data-i18n="suite4Desc">Five ground-floor inner suites steps from the swimming pool, reception atrium, cinema room, and grand open-space hall.</p>
+                </div>
+                <button type="button" class="btn btn-luxury-outline w-100 mt-3" data-open-floor="1" data-i18n="btnSelectSuite">Choose on Floor Plan</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 reveal-on-scroll" data-suite-category="garden">
+            <article class="modern-card h-100 d-flex flex-column">
+              <div class="lazy-photo-wrap">
+                <img data-lazy-src="assets/img/hotel-side-stairwell.jpg" alt="Underground Guest Parking Garage" loading="lazy" />
+                <span class="suite-price-pill">€15 – €22</span>
+              </div>
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="font-serif fw-bold fs-4 text-theme-primary" data-i18n="suite5Title">Level -1 • Underground Guest Parking</h5>
+                  <p class="small text-theme-secondary" data-i18n="suite5Desc">Full-footprint underground garage beneath the entire hotel — open constantly (no ICE or electric vehicles; unguarded).</p>
+                </div>
+                <button type="button" class="btn btn-luxury-outline w-100 mt-3" data-open-floor="-1" data-i18n="btnSelectSuite">Choose on Floor Plan</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKING HOURS SECTION (v8.0) ==================== -->
+    <section id="hours" class="section-padded section-surface-alt">
+      <div class="container">
+        <div class="row align-items-end mb-5 reveal-on-scroll">
+          <div class="col-lg-7">
+            <span class="eyebrow mb-2" data-i18n="hoursEyebrow">График и удобства</span>
+            <h2 class="display-5 section-heading mb-0" data-i18n="hoursTitle">Работно време</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="text-theme-secondary mb-0" data-i18n="hoursDesc">
+              Актуално работно време на рецепция, ресторант, басейн, кино салон и гейминг зала, кафене и подземен гараж — със статус на живо за Бяла.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- 1. Рецепция -->
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="0">
+            <article class="hours-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="hours-icon-box"><i class="bi bi-bell-fill"></i></div>
+                  <span class="hours-status-pill is-open" data-hours-facility="reception"></span>
+                </div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-1" data-i18n="hoursReceptionTitle">Рецепция</h5>
+                <small class="text-theme-muted d-block mb-3" data-i18n="hoursReceptionDays">Понеделник – Петък</small>
+              </div>
+              <div class="hours-time-display pt-3 border-top border-secondary border-opacity-25" data-i18n="hoursReceptionTime">08:00 – 18:00</div>
+            </article>
+          </div>
+
+          <!-- 2. Ресторант -->
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="60">
+            <article class="hours-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="hours-icon-box"><i class="bi bi-cup-hot-fill"></i></div>
+                  <span class="hours-status-pill is-open" data-hours-facility="restaurant"></span>
+                </div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-1" data-i18n="hoursRestaurantTitle">Ресторант</h5>
+                <small class="text-theme-muted d-block mb-3" data-i18n="hoursRestaurantDays">Всеки ден</small>
+              </div>
+              <div class="hours-time-display pt-3 border-top border-secondary border-opacity-25" data-i18n="hoursRestaurantTime">07:00 – 23:00</div>
+            </article>
+          </div>
+
+          <!-- 3. Басейн -->
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="120">
+            <article class="hours-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="hours-icon-box"><i class="bi bi-water"></i></div>
+                  <span class="hours-status-pill is-open" data-hours-facility="pool"></span>
+                </div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-1" data-i18n="hoursPoolTitle">Басейн</h5>
+                <small class="text-theme-muted d-block mb-3" data-i18n="hoursPoolDays">Всеки ден</small>
+              </div>
+              <div class="hours-time-display pt-3 border-top border-secondary border-opacity-25" data-i18n="hoursPoolTime">10:00 – 16:00</div>
+            </article>
+          </div>
+
+          <!-- 4. Кино салон, гейминг зала -->
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="0">
+            <article class="hours-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="hours-icon-box"><i class="bi bi-controller"></i></div>
+                  <span class="hours-status-pill is-open" data-hours-facility="cinema"></span>
+                </div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-1" data-i18n="hoursCinemaTitle">Кино салон, гейминг зала</h5>
+                <small class="text-theme-muted d-block mb-3" data-i18n="hoursCinemaDays">Всеки ден</small>
+              </div>
+              <div class="hours-time-display pt-3 border-top border-secondary border-opacity-25" data-i18n="hoursCinemaTime">10:00 – 16:00</div>
+            </article>
+          </div>
+
+          <!-- 5. Кафене вътрешно / външно / градина -->
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="60">
+            <article class="hours-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="hours-icon-box"><i class="bi bi-cup-straw"></i></div>
+                  <span class="hours-status-pill is-open" data-hours-facility="cafe"></span>
+                </div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-1" data-i18n="hoursCafeTitle">Кафене (вътрешно / външно / градина)</h5>
+                <small class="text-theme-muted d-block mb-3" data-i18n="hoursCafeDays">Всички зони</small>
+              </div>
+              <div class="hours-time-display pt-3 border-top border-secondary border-opacity-25" data-i18n="hoursCafeTime">Отворено постоянно</div>
+            </article>
+          </div>
+
+          <!-- 6. Подземен гараж -->
+          <div class="col-md-6 col-lg-4 reveal-on-scroll" data-delay="120">
+            <article class="hours-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="hours-icon-box"><i class="bi bi-car-front-fill"></i></div>
+                  <span class="hours-status-pill is-open" data-hours-facility="garage"></span>
+                </div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-1" data-i18n="hoursGarageTitle">Подземен гараж</h5>
+                <small class="text-theme-muted d-block mb-2" data-i18n="hoursGarageDays">Достъп</small>
+                <div class="hours-time-display mb-3" data-i18n="hoursGarageTime">Отворен постоянно</div>
+              </div>
+              <div class="pt-2 border-top border-secondary border-opacity-25">
+                <div class="hours-restriction-box">
+                  <i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>
+                  <span data-i18n="hoursGarageNotice">Забрана за влизане на автомобили с вътрешно горене и електрически автомобили.</span>
+                </div>
+                <small class="hours-fine-print" data-i18n="hoursGarageDisclaimer">Гаражът не е с охрана.</small>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BRAND IDENTITY & HALLMARK ==================== -->
+    <section id="identity" class="section-padded section-surface">
+      <div class="container">
+        <div class="modern-card p-4 p-lg-5 reveal-on-scroll">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-4 text-center">
+              <img src="assets/img/hotel-grace-logo.jpg" alt="Grace Sea Beach Healthy Hotel &amp; Spa Byala Varna Logo" class="img-fluid rounded-4 shadow-sm" style="max-width: 260px;" loading="lazy" />
+            </div>
+            <div class="col-lg-8">
+              <span class="eyebrow mb-2" data-i18n="identityEyebrow">Our Identity</span>
+              <h2 class="display-6 section-heading mb-3" data-i18n="identityTitle">The Spirit of Grace Sea Beach Healthy Hotel &amp; Spa</h2>
+              <p class="text-theme-secondary" data-i18n="identityP1">
+                Named in quiet honor of Saint Grace — remembered for warmth and gracious hospitality — Grace Sea Beach Healthy Hotel &amp; Spa is crafted above all as an effortless modern coastal retreat.
+              </p>
+              <p class="text-theme-secondary mb-0" data-i18n="identityP2">
+                Our emblem pairs the tilted ocean-blue concentric rings of the SORS mark with architectural geometry and a small, simple red cross hallmark at the crest.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIVE-STAR CLIENT REVIEWS ==================== -->
+    <section id="reviews" class="section-padded section-surface-alt">
+      <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+          <span class="eyebrow justify-content-center mb-2" data-i18n="reviewsEyebrow">Guest Acclaim</span>
+          <h2 class="display-5 section-heading mb-2" data-i18n="reviewsTitle">Five-Star Client Reviews</h2>
+          <div class="star-rating fs-5 mb-2">★★★★★</div>
+          <p class="text-theme-secondary mx-auto" style="max-width: 600px;" data-i18n="reviewsDesc">
+            Rated 5.0 / 5.0 by guests from Bulgaria, Europe, and abroad for our architecture and hospitality.
+          </p>
+        </div>
+
+        <div id="reviewsGrid" class="row g-4 mb-5 reveal-on-scroll"></div>
+
+        <div class="modern-card p-4 p-lg-5 mx-auto reveal-on-scroll" style="max-width: 760px;">
+          <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-3" data-i18n="leaveReviewTitle">Share Your Experience</h5>
+          <form id="quickReviewForm" class="row g-3">
+            <div class="col-md-6">
+              <input type="text" id="revName" class="form-control grace-input" placeholder="Your Full Name" data-i18n-placeholder="phYourName" required />
+            </div>
+            <div class="col-md-6">
+              <input type="text" id="revOrigin" class="form-control grace-input" placeholder="City, Country" data-i18n-placeholder="phCityCountry" />
+            </div>
+            <div class="col-12">
+              <textarea id="revText" rows="2" class="form-control grace-input" placeholder="Tell future guests about your stay at Grace Sea Beach Healthy Hotel &amp; Spa..." data-i18n-placeholder="phReviewText" required></textarea>
+            </div>
+            <div class="col-12 text-end">
+              <button type="submit" class="btn btn-luxury-outline" data-i18n="btnPublishReview">Publish 5-Star Review</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESERVATION SECTION (WITH INTERACTIVE FLOOR PLAN SELECTBOX) ==================== -->
+    <section id="reservations" class="section-padded section-surface">
+      <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+          <span class="eyebrow justify-content-center mb-2" data-i18n="resEyebrow">Direct Multi-Room Booking</span>
+          <h2 class="display-5 section-heading" data-i18n="resTitle">Reserve Your Stay</h2>
+          <p class="text-theme-secondary mx-auto" style="max-width: 640px;" data-i18n="resDesc">
+            Click the room selector below to open the interactive L-shaped hotel plan, pick one or multiple rooms, and optionally add underground parking.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch reveal-on-scroll">
+          <div class="col-lg-8">
+            <div class="modern-card p-4 p-lg-5 h-100">
+              <form id="reservationForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                  <label for="resName" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblFullName">Full Name *</label>
+                  <input type="text" id="resName" class="form-control grace-input" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="resEmail" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblEmail">Email Address *</label>
+                  <input type="email" id="resEmail" class="form-control grace-input" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="resPhone" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblPhone">Phone Number *</label>
+                  <input type="tel" id="resPhone" class="form-control grace-input" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="resGuests" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblGuests">Guests *</label>
+                  <select id="resGuests" class="form-select grace-select" required>
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5+">5+</option>
+                  </select>
+                </div>
+
+                <!-- INTERACTIVE SELECTBOX TRIGGER -> OPENS L-SHAPED ROOM & PARKING MODAL -->
+                <div class="col-12">
+                  <label class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblSuite">Select Rooms / Apartments &amp; Parking *</label>
+                  <button type="button" id="roomPickerTrigger" class="room-picker-trigger" aria-haspopup="dialog">
+                    <div id="selectedRoomsDisplay" class="flex-grow-1"></div>
+                    <span class="d-inline-flex align-items-center gap-2 text-accent-gold flex-shrink-0 small fw-semibold">
+                      <i class="bi bi-building"></i>
+                      <i class="bi bi-chevron-down"></i>
+                    </span>
+                  </button>
+                  <input type="hidden" id="resSelectedUnits" name="selectedUnits" value="201" />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="resCheckIn" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblCheckIn">Check-In *</label>
+                  <input type="date" id="resCheckIn" class="form-control grace-input" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="resCheckOut" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblCheckOut">Check-Out *</label>
+                  <input type="date" id="resCheckOut" class="form-control grace-input" required />
+                </div>
+                <div class="col-12">
+                  <label for="resNotes" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblNotes">Special Requests</label>
+                  <textarea id="resNotes" rows="3" class="form-control grace-input" placeholder="Varna Airport transfer, late check-in, private film screening..." data-i18n-placeholder="phNotes"></textarea>
+                </div>
+                <div class="col-12 text-end pt-2">
+                  <button type="submit" class="btn btn-luxury-gold px-4" data-i18n="btnSubmitRes">Confirm Reservation Request</button>
+                </div>
+                <div id="reservationStatus" class="col-12 d-none mt-3"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="modern-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="font-serif fw-bold fs-4 text-theme-primary mb-3" data-i18n="staySummaryTitle">Stay Summary</h5>
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25 small">
+                  <span class="text-theme-muted" data-i18n="lblProperty">Property</span>
+                  <strong class="text-theme-primary text-end">Grace Sea Beach Healthy Hotel &amp; Spa</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25 small">
+                  <span class="text-theme-muted" data-i18n="lblSelectedUnits">Selected Units</span>
+                  <strong id="summarySelectedUnits" class="text-accent-gold text-end">201</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25 small">
+                  <span class="text-theme-muted" data-i18n="lblDuration">Duration</span>
+                  <strong id="estNights" class="text-theme-primary">3 Nights</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25 small">
+                  <span class="text-theme-muted" data-i18n="lblNightly">Combined Rate</span>
+                  <strong id="estNightlyRate" class="text-theme-primary">€225 / night</strong>
+                </div>
+                <div class="d-flex justify-content-between align-items-baseline py-3">
+                  <span class="small text-uppercase fw-semibold text-theme-muted" data-i18n="lblTotal">Estimated Total</span>
+                  <span id="estTotal" class="h3 mb-0 font-serif fw-bold text-accent-gold">€675</span>
+                </div>
+                <p class="small text-theme-secondary mb-3" data-i18n="stayIncludes">
+                  Includes rooftop restaurant access, courtyard pool, open-space lounge, and cinema room access.
+                </p>
+                <button type="button" id="openParkingShortcutBtn" class="btn btn-sm btn-luxury-outline w-100 py-2">
+                  <i class="bi bi-car-front-fill me-2"></i><span data-i18n="btnAddParkingQuick">Add Underground Parking (-1)</span>
+                </button>
+              </div>
+
+              <div class="pt-4 mt-4 border-top border-secondary border-opacity-25">
+                <p class="small text-theme-muted mb-2" data-i18n="preferVideoPrompt">Prefer speaking face-to-face with reception?</p>
+                <button type="button" class="btn btn-luxury-outline w-100" data-bs-toggle="modal" data-bs-target="#videoReceptionModal">
+                  <i class="bi bi-camera-video me-2"></i><span data-i18n="btnOpenVideoModal">Online Video Reservation</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE GOOGLE MAP & DRIVING NAVIGATION (BEFORE LAST SECTION) ==================== -->
+    <section id="location" class="section-padded section-surface-alt">
+      <div class="container">
+        <div class="row align-items-end mb-4 reveal-on-scroll">
+          <div class="col-lg-7">
+            <span class="eyebrow mb-2" data-i18n="mapEyebrow">Location &amp; Route</span>
+            <h2 class="display-5 section-heading mb-0" data-i18n="mapTitle">Find Grace Sea Beach Healthy Hotel &amp; Spa in Byala</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="text-theme-secondary mb-0" data-i18n="mapDesc">
+              Interactive Google Map of our coastal address at Михаил Дойчев 21, 9101 Бяла. Tap once to launch turn-by-turn car navigation directly from your current location.
+            </p>
+          </div>
+        </div>
+
+        <div class="google-map-shell reveal-on-scroll">
+          <!-- Lazy-loaded on scroll via IntersectionObserver in assets/js/map.js -->
+          <div id="googleMapContainer" class="google-map-container" aria-label="Interactive Google Map of Grace Sea Beach Healthy Hotel &amp; Spa Byala">
+            <div class="map-lazy-placeholder">
+              <i class="bi bi-geo-alt-fill fs-2 text-accent-gold"></i>
+              <span class="small" data-i18n="mapLoadingText">Loading interactive map...</span>
+            </div>
+          </div>
+
+          <div class="map-action-bar">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-geo-alt-fill fs-4 text-accent-gold"></i>
+              <div class="lh-sm">
+                <strong class="d-block text-theme-primary" data-i18n="mapPinLabel">Grace Sea Beach Healthy Hotel &amp; Spa</strong>
+                <small class="text-theme-muted" data-i18n="valAddress">Михаил Дойчев 21, 9101 Бяла</small>
+              </div>
+            </div>
+
+            <!-- One simple button: Google Maps auto driving route from user's current location -->
+            <a
+              id="googleDriveBtn"
+              href="https://www.google.com/maps/dir/?api=1&destination=Grace+Sea+Beach+Healthy+Hotel+%26+Spa%2C+%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB+%D0%94%D0%BE%D0%B9%D1%87%D0%B5%D0%B2+21%2C+9101+%D0%91%D1%8F%D0%BB%D0%B0&destination_place_id=ChIJRXrKf5w9pEARF-mbMZtgfzs&travelmode=driving"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-luxury-gold d-inline-flex align-items-center gap-2 px-4">
+              <i class="bi bi-car-front-fill fs-6"></i>
+              <span data-i18n="mapDriveBtn">Drive to Hotel (Google Maps)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & ONLINE VIDEO RESERVATION ==================== -->
+    <section id="contact" class="section-padded section-surface">
+      <div class="container">
+        <div class="row g-4 align-items-stretch reveal-on-scroll">
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="video-call-card p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="live-pulse-dot"></span>
+                <small class="fw-bold text-accent-gold" style="letter-spacing: 0.16em; font-size: 0.7rem;" data-i18n="videoCardBadge">LIVE RECEPTION ONLINE</small>
+              </div>
+              <h4 class="font-serif fw-bold text-theme-primary mb-2" data-i18n="videoCardTitle">Online Video &amp; Audio Reservation</h4>
+              <p class="small text-theme-secondary mb-3" data-i18n="videoCardDesc">
+                Connect directly with Grace Sea Beach Healthy Hotel &amp; Spa reception via live online audio or video call to preview suites and complete your booking in real time.
+              </p>
+              <button type="button" class="btn btn-luxury-gold w-100" data-bs-toggle="modal" data-bs-target="#videoReceptionModal">
+                <i class="bi bi-camera-video-fill me-2"></i><span data-i18n="videoCardBtn">Launch Online Video Call</span>
+              </button>
+            </div>
+
+            <div class="modern-card p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="eyebrow mb-2" data-i18n="contactEyebrow">Concierge &amp; Reception</span>
+                <h3 class="font-serif fw-bold text-theme-primary mb-2" data-i18n="contactTitle">Get in Touch</h3>
+                <p class="small text-theme-secondary mb-4" data-i18n="contactIntro">
+                  Reach our reception in Byala (Mon–Fri, 08:00 – 18:00) for tailored stays, Varna Airport transfers, or online audio and video assistance.
+                </p>
+
+                <ul class="list-unstyled d-grid gap-3 small mb-4">
+                  <li class="d-flex gap-3">
+                    <i class="bi bi-geo-alt-fill fs-5 text-accent-gold"></i>
+                    <div>
+                      <strong class="d-block text-theme-primary" data-i18n="lblAddress">Hotel Address</strong>
+                      <span class="text-theme-secondary" data-i18n="valAddress">Михаил Дойчев 21, 9101 Бяла</span>
+                    </div>
+                  </li>
+                  <li class="d-flex gap-3">
+                    <i class="bi bi-telephone-fill fs-5 text-accent-gold"></i>
+                    <div>
+                      <strong class="d-block text-theme-primary" data-i18n="lblFrontDesk">Reception (Mon–Fri, 08:00 – 18:00)</strong>
+                      <span class="text-theme-secondary">+359 5143 8021</span>
+                    </div>
+                  </li>
+                  <li class="d-flex gap-3">
+                    <i class="bi bi-envelope-fill fs-5 text-accent-gold"></i>
+                    <div>
+                      <strong class="d-block text-theme-primary" data-i18n="lblConciergeEmail">Concierge Email</strong>
+                      <span class="text-theme-secondary">concierge@hotelgrace-byala.bg</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <a href="https://x.com/sorsget" target="_blank" rel="noopener noreferrer" class="btn-x-social w-100 justify-content-center py-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  https://x.com/sorsget
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="modern-card p-4 p-lg-5 h-100">
+              <h4 class="font-serif fw-bold fs-3 text-theme-primary mb-4" data-i18n="contactFormTitle">Send a Message</h4>
+              <form id="contactForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblFullName">Full Name *</label>
+                  <input type="text" id="contactName" class="form-control grace-input" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="contactEmail" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblEmail">Email Address *</label>
+                  <input type="email" id="contactEmail" class="form-control grace-input" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="contactPhone" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblPhone">Phone Number</label>
+                  <input type="tel" id="contactPhone" class="form-control grace-input" />
+                </div>
+                <div class="col-md-6">
+                  <label for="contactTopic" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblTopic">Topic</label>
+                  <select id="contactTopic" class="form-select grace-select">
+                    <option value="General Concierge">Concierge / Консиерж</option>
+                    <option value="Airport Transfer (Varna VAR)">Airport Transfer (VAR) / Трансфер</option>
+                    <option value="Private Stay & Events">Private Events / Събития</option>
+                    <option value="Suite Customization">Suite Request / Апартамент</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label small text-uppercase text-theme-muted fw-semibold" data-i18n="lblMessage">Message *</label>
+                  <textarea id="contactMessage" rows="5" class="form-control grace-input" placeholder="How can our concierge assist with your upcoming stay?" data-i18n-placeholder="phMessage" required></textarea>
+                </div>
+                <div class="col-12 text-end pt-2">
+                  <button type="submit" class="btn btn-luxury-gold px-4" data-i18n="btnSendMessage">Send Message</button>
+                </div>
+                <div id="contactStatus" class="col-12 d-none mt-3"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer-grace py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5 d-flex align-items-center gap-3">
+          <img src="assets/img/hotel-grace-mark.svg" alt="Grace Sea Beach Healthy Hotel &amp; Spa Footer Emblem" width="46" height="46" />
+          <div>
+            <h5 class="font-serif text-white mb-0" style="letter-spacing: 0.08em;">GRACE SEA BEACH HEALTHY HOTEL &amp; SPA</h5>
+            <small class="d-block" data-i18n="valAddress">Михаил Дойчев 21, 9101 Бяла</small>
+          </div>
+        </div>
+        <div class="col-md-4 text-md-center">
+          <a href="https://x.com/sorsget" target="_blank" rel="noopener noreferrer" class="btn-x-social">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            @sorsget
+          </a>
+        </div>
+        <div class="col-md-3 text-md-end small">
+          <div>&copy; 2026 Grace Sea Beach Healthy Hotel &amp; Spa • <span data-i18n="footerRights">All rights reserved.</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" type="button" aria-label="Scroll back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- ==================== LARGE MODAL: INTERACTIVE L-SHAPED ROOM & PARKING SELECTOR ==================== -->
+  <div class="modal fade" id="roomSelectorModal" tabindex="-1" aria-labelledby="roomSelectorLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content fp-modal-content">
+        <div class="modal-header border-bottom border-secondary border-opacity-25">
+          <div>
+            <h5 class="modal-title font-serif fw-bold fs-4 mb-0" id="roomSelectorLabel" data-i18n="fpModalTitle">Grace Sea Beach Healthy Hotel &amp; Spa — Interactive Floor Plan &amp; Room Selector</h5>
+            <small class="text-theme-muted" data-i18n="fpModalSub">Select one or multiple rooms across Floors 1–3 and rent underground parking on Level -1.</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Level Tabs (Parking -1, Floor 1, Floor 2, Floor 3, Roof) -->
+        <div id="fpFloorTabs" class="fp-floor-tabs"></div>
+
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <!-- Interactive Architectural L-Shape Blueprint -->
+            <div class="col-lg-8">
+              <div class="d-flex flex-wrap gap-3 px-4 pt-3 small text-theme-muted">
+                <span><span class="fp-legend-dot border border-secondary"></span><span data-i18n="fpLegAvail">Available</span></span>
+                <span><span class="fp-legend-dot" style="background:#cfa973;"></span><span data-i18n="fpLegSel">Selected</span></span>
+                <span><span class="fp-legend-dot" style="background:rgba(128,138,155,0.35);"></span><span data-i18n="fpLegOcc">Occupied</span></span>
+                <span><span class="fp-legend-dot" style="background:rgba(61,130,171,0.45);"></span><span data-i18n="fpLegCommon">Common Area</span></span>
+              </div>
+              <div id="fpBlueprintStage" class="fp-stage-wrap"></div>
+            </div>
+
+            <!-- Live Multi-Select Cart Sidebar -->
+            <div class="col-lg-4">
+              <div class="fp-summary-sidebar">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h6 class="font-serif fw-bold fs-5 mb-0" data-i18n="fpSidebarTitle">Your Selection</h6>
+                    <span id="fpSelectedCount" class="badge rounded-pill bg-warning text-dark">1</span>
+                  </div>
+                  <p class="small text-theme-muted mb-3" data-i18n="fpSidebarHint">Multi-select enabled: pick as many rooms &amp; parking spots as you need.</p>
+                  <div id="fpSelectedList" class="fp-selected-scroll mb-3"></div>
+                </div>
+
+                <div class="pt-3 border-top border-secondary border-opacity-25">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="small text-uppercase text-theme-muted fw-semibold" data-i18n="lblNightly">Combined Rate</span>
+                    <strong id="fpNightlyTotal" class="fs-5 text-accent-gold">€225 / night</strong>
+                  </div>
+                  <button type="button" id="fpJumpParkingBtn" class="btn btn-sm btn-luxury-outline w-100 mb-2 py-2">
+                    <i class="bi bi-car-front-fill me-1"></i><span data-i18n="fpBtnAddParking">Select Parking (-1)</span>
+                  </button>
+                  <div class="d-flex gap-2">
+                    <button type="button" id="fpClearSelectionBtn" class="btn btn-sm btn-luxury-outline py-2 px-3" data-i18n="fpBtnClear">Clear</button>
+                    <button type="button" class="btn btn-luxury-gold flex-grow-1 py-2" data-bs-dismiss="modal" data-i18n="fpBtnConfirm">Confirm Selection</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LARGE MODAL: ONLINE AUDIO & VIDEO RECEPTION ==================== -->
+  <div class="modal fade" id="videoReceptionModal" tabindex="-1" aria-labelledby="videoReceptionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content reception-modal-content">
+        <div class="modal-header border-bottom border-secondary border-opacity-25">
+          <div class="d-flex align-items-center gap-2">
+            <span class="live-pulse-dot"></span>
+            <h5 class="modal-title font-serif fw-bold mb-0" id="videoReceptionLabel" data-i18n="modalVideoTitle">Grace Sea Beach Healthy Hotel &amp; Spa — Live Online Audio &amp; Video Reception</h5>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <a id="videoReceptionExternalLink" href="https://sorsconstruct.github.io/Sors.Call/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-luxury-outline py-1 px-3">
+              <i class="bi bi-box-arrow-up-right me-1"></i><span data-i18n="modalOpenNewTab">Open in New Window</span>
+            </a>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="modal-body p-0">
+          <div id="videoReceptionFrameWrap" class="reception-iframe-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/weather.js"></script>
+  <script src="assets/js/floorplan.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
