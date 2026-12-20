@@ -786,6 +786,7 @@ function initWorkingHoursStatus() {
 function initPortraitVideoAdModal() {
   const modalEl = document.getElementById("portraitVideoAdModal");
   const videoEl = document.getElementById("portraitAdVideoPlayer");
+  const loaderEl = document.getElementById("portraitVideoLoader");
   const fallbackEl = document.getElementById("portraitVideoFallback");
   const titleEl = document.getElementById("portraitFallbackTitle");
   const bodyEl = document.getElementById("portraitFallbackBody");
@@ -799,11 +800,20 @@ function initPortraitVideoAdModal() {
   let isModalOpen = false;
   let hasLoadedSrc = false;
 
+  function hideLoader() {
+    if (loaderEl) loaderEl.classList.add("d-none");
+  }
+
+  function showLoader() {
+    if (loaderEl) loaderEl.classList.remove("d-none");
+  }
+
   function hideNotice() {
     if (fallbackEl) fallbackEl.classList.add("d-none");
   }
 
   function showNotice(kind) {
+    hideLoader();
     if (!fallbackEl) return;
     const dict = HOTEL_I18N[window.HOTEL_LANG] || HOTEL_I18N.bg;
     if (kind === "codec") {
@@ -818,8 +828,10 @@ function initPortraitVideoAdModal() {
     fallbackEl.classList.remove("d-none");
   }
 
-  videoEl.addEventListener("loadeddata", hideNotice);
-  videoEl.addEventListener("canplay", hideNotice);
+  videoEl.addEventListener("loadedmetadata", hideLoader);
+  videoEl.addEventListener("loadeddata", () => { hideLoader(); hideNotice(); });
+  videoEl.addEventListener("canplay", () => { hideLoader(); hideNotice(); });
+  videoEl.addEventListener("playing", () => { hideLoader(); hideNotice(); });
 
   // Only handle real media errors while modal is active; ignore Firefox NS_BINDING_ABORTED (code 1)
   videoEl.addEventListener("error", async () => {
@@ -851,8 +863,11 @@ function initPortraitVideoAdModal() {
     hideNotice();
 
     if (!hasLoadedSrc) {
+      showLoader();
       videoEl.src = resolvedVideoUrl;
       hasLoadedSrc = true;
+    } else if (videoEl.readyState >= 1) {
+      hideLoader();
     }
 
     videoEl.muted = false;
