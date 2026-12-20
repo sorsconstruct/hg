@@ -17,6 +17,9 @@ const HOTEL_I18N = {
     adModalTitle: "Hotel Promo Video",
     adMissingTitle: "Video File Not Found",
     adMissingBody: "Please upload your portrait video file to /assets/video.mp4 and reload the page.",
+    adCodecTitle: "Video Format Not Supported in This Browser",
+    adCodecBody: "The video file exists, but this browser cannot decode its codec (for example HEVC/H.265 in Firefox). Re-encode assets/video.mp4 as H.264 (yuv420p) + AAC for universal playback.",
+    adOpenDirect: "Open Video Directly",
     heroEyebrow: "Black Sea Coast • Byala, Bulgaria",
     heroTitle: "Modern Architecture Meets Coastal Serenity.",
     heroSubtitle:
@@ -210,6 +213,9 @@ const HOTEL_I18N = {
     adModalTitle: "Рекламно видео на хотела",
     adMissingTitle: "Видео файлът не е открит",
     adMissingBody: "Моля, качете вашия портретен видео файл в /assets/video.mp4 и презаредете страницата.",
+    adCodecTitle: "Неподдържан видео кодек в този браузър",
+    adCodecBody: "Видео файлът е наличен, но този браузър не може да декодира кодека му (напр. H.265/HEVC във Firefox). Прекодирайте assets/video.mp4 като H.264 (yuv420p) + AAC за пълна съвместимост.",
+    adOpenDirect: "Отвори видеото директно",
     heroEyebrow: "Черноморски бряг • Бяла, България",
     heroTitle: "Модерна архитектура и морско спокойствие.",
     heroSubtitle:

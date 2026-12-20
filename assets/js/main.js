@@ -361,6 +361,7 @@ function initYouTubeTour() {
           src="https://www.youtube.com/embed/${VIDEO_ID}?start=${startSec}&autoplay=1&rel=0&modestbranding=1"
           title="Grace Sea Beach Healthy Hotel & Spa Architectural Film"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
           loading="lazy">
         </iframe>
@@ -781,49 +782,102 @@ function initWorkingHoursStatus() {
 }
 
 
-/* 12. PORTRAIT HOTEL ADVERTISE VIDEO MODAL (/assets/video.mp4 — Plays with Sound) */
+/* 12. PORTRAIT HOTEL ADVERTISE VIDEO MODAL (./assets/video.mp4 — Chrome + Firefox + Safari Safe) */
 function initPortraitVideoAdModal() {
   const modalEl = document.getElementById("portraitVideoAdModal");
   const videoEl = document.getElementById("portraitAdVideoPlayer");
   const fallbackEl = document.getElementById("portraitVideoFallback");
+  const titleEl = document.getElementById("portraitFallbackTitle");
+  const bodyEl = document.getElementById("portraitFallbackBody");
+  const linkEl = document.getElementById("portraitFallbackLink");
   if (!modalEl || !videoEl) return;
 
-  // Handle missing /assets/video.mp4 gracefully with a helpful overlay
-  videoEl.addEventListener("error", () => {
-    if (fallbackEl) fallbackEl.classList.remove("d-none");
-  }, true);
+  // Subpath-safe URL for GitHub Pages (e.g. https://sorsconstruct.github.io/hg/assets/video.mp4)
+  const resolvedVideoUrl = new URL("assets/video.mp4", window.location.href).href;
+  if (linkEl) linkEl.href = resolvedVideoUrl;
 
-  const sourceEl = videoEl.querySelector("source");
-  if (sourceEl) {
-    sourceEl.addEventListener("error", () => {
-      if (fallbackEl) fallbackEl.classList.remove("d-none");
-    });
+  let isModalOpen = false;
+  let hasLoadedSrc = false;
+
+  function hideNotice() {
+    if (fallbackEl) fallbackEl.classList.add("d-none");
   }
 
-  videoEl.addEventListener("loadeddata", () => {
-    if (fallbackEl) fallbackEl.classList.add("d-none");
+  function showNotice(kind) {
+    if (!fallbackEl) return;
+    const dict = HOTEL_I18N[window.HOTEL_LANG] || HOTEL_I18N.bg;
+    if (kind === "codec") {
+      if (titleEl) titleEl.textContent = dict.adCodecTitle;
+      if (bodyEl) bodyEl.textContent = dict.adCodecBody;
+      if (linkEl) linkEl.classList.remove("d-none");
+    } else {
+      if (titleEl) titleEl.textContent = dict.adMissingTitle;
+      if (bodyEl) bodyEl.textContent = dict.adMissingBody;
+      if (linkEl) linkEl.classList.add("d-none");
+    }
+    fallbackEl.classList.remove("d-none");
+  }
+
+  videoEl.addEventListener("loadeddata", hideNotice);
+  videoEl.addEventListener("canplay", hideNotice);
+
+  // Only handle real media errors while modal is active; ignore Firefox NS_BINDING_ABORTED (code 1)
+  videoEl.addEventListener("error", async () => {
+    if (!isModalOpen) return;
+    const mediaErr = videoEl.error;
+    if (mediaErr && mediaErr.code === MediaError.MEDIA_ERR_ABORTED) {
+      return;
+    }
+
+    console.warn("[PortraitVideo] MediaError:", mediaErr ? { code: mediaErr.code, message: mediaErr.message } : "unknown");
+
+    // Verify whether the file actually exists on the server (200/206) vs true 404
+    try {
+      const headRes = await fetch(resolvedVideoUrl, { method: "HEAD", cache: "no-store" });
+      if (headRes.ok) {
+        // File exists (200/206) -> browser cannot decode the MP4 codec (e.g., HEVC/H.265 in Firefox)
+        showNotice("codec");
+        return;
+      }
+    } catch (_fetchErr) {
+      // Fall through to missing notice if unreachable
+    }
+    showNotice("missing");
   });
 
-  // Play WITH SOUND immediately on modal open (triggered directly by user click)
-  modalEl.addEventListener("shown.bs.modal", () => {
+  // Trigger load & unmuted play inside `show.bs.modal` (synchronously within user click gesture for Firefox!)
+  modalEl.addEventListener("show.bs.modal", () => {
+    isModalOpen = true;
+    hideNotice();
+
+    if (!hasLoadedSrc) {
+      videoEl.src = resolvedVideoUrl;
+      hasLoadedSrc = true;
+    }
+
     videoEl.muted = false;
+    videoEl.defaultMuted = false;
     videoEl.volume = 1.0;
-    videoEl.currentTime = 0;
+
+    if (videoEl.readyState >= 1) {
+      videoEl.currentTime = 0;
+    }
 
     const playPromise = videoEl.play();
     if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        // Fallback if a browser blocks unmuted autoplay: show controls clearly
-        if (fallbackEl && videoEl.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
-          fallbackEl.classList.remove("d-none");
-        }
+      playPromise.catch((err) => {
+        // Do NOT cover the player with a false "File Not Found" overlay if autoplay was merely blocked
+        console.info("[PortraitVideo] Play deferred:", err && err.name ? err.name : err);
       });
     }
   });
 
   // Pause and rewind cleanly when modal closes so audio stops immediately
   modalEl.addEventListener("hide.bs.modal", () => {
+    isModalOpen = false;
     videoEl.pause();
-    videoEl.currentTime = 0;
+    if (videoEl.readyState >= 1) {
+      videoEl.currentTime = 0;
+    }
   });
 }
