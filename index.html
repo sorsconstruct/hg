@@ -1004,12 +1004,14 @@
         </div>
         <div class="modal-body p-0">
           <div class="portrait-video-wrap">
+            <div id="portraitVideoLoader" class="portrait-video-loader">
+              <div class="spinner-border text-accent-gold" role="status" aria-label="Loading video"></div>
+            </div>
             <video
               id="portraitAdVideoPlayer"
               playsinline
               controls
-              preload="none"
-              poster="assets/img/hero-aerial.jpg">
+              preload="none">
             </video>
             <div id="portraitVideoFallback" class="portrait-video-fallback d-none">
               <i class="bi bi-camera-reels fs-1 text-accent-gold mb-2"></i>
